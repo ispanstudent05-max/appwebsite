@@ -2,8 +2,13 @@
 <html lang="zh-hant-TW">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2D4C47" />
     <title>Daymate</title>
+    <link rel="icon" href="./favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
@@ -24,15 +29,16 @@
     <header class="header">
       <div class="container">
         <div class="logo">
-          <a href="">
-            <img src="" alt="" />
+          <a href="#">
+            <img src="./Daymate-logo.svg" alt="" width="48" height="48" />
             Daymate
           </a>
         </div>
-        <div class="menu-icon">
-          <i class="fa-solid fa-bars fa-lg"></i> </i>
-        </div>
-        <nav class="main-nav">
+        <button type="button" class="menu-icon" aria-label="主選單"
+                aria-controls="main-nav" aria-expanded="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="主要導覽">
           <ul class="primary-nav">
             <li>
               <a href="#story"><i class="fa-solid fa-play"></i> 使用情境</a>
@@ -47,6 +53,42 @@
         </nav>
       </div>
     </header>
+    <script>
+      const menuButton = document.querySelector(".menu-icon");
+      const mainNav = document.getElementById("main-nav");
+
+      function setMenuOpen(open) {
+        menuButton.setAttribute("aria-expanded", String(open));
+      }
+
+      menuButton.addEventListener("click", () => {
+        setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!menuButton.contains(event.target) &&
+            (!mainNav.contains(event.target) || event.target.closest("a"))) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+          setMenuOpen(false);
+          menuButton.focus();
+        }
+      });
+
+      document.addEventListener("focusin", (event) => {
+        if (!menuButton.contains(event.target) && !mainNav.contains(event.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      window.matchMedia("(min-width: 1200px)").addEventListener("change", () => {
+        setMenuOpen(false);
+      });
+    </script>
 
     <!-- 內容 -->
     <main>
@@ -55,7 +97,7 @@
           <div class="hero-content">
             <div class="hero-content-left">
               <div class="hero-text">
-                <h1>任務，不該只停在記下來。</h1>
+                <h1>任務，不該只停在記下來</h1>
                 <p>從一句話建立任務，到判斷出發時間、導航與抵達提醒，讓系統在適合的時間與地點，把下一步接起來。</p>
               </div>
 
@@ -81,15 +123,12 @@
       <!-- 情境式box -->
       <section class="story" id="story">
         <div class="container">
-          <div class="story-text">
-
-            <h6 class="story-icon"><i class="fa-solid fa-play"></i>
-            </h6>
-
-            <div>
-            <h1>開始這一天</h1>
+          <div class="section-heading">
+            <div class="section-title">
+              <i class="fa-solid fa-play" aria-hidden="true"></i>
+              <h1>開始這一天</h1>
+            </div>
             <p>今晚和朋友有約，但今天要處理的事，好像不只這一件。</p>
-          </div>
           </div>
 
           <!-- 卡片經理 -->
@@ -310,14 +349,12 @@
       <!-- 核心功能 -->
       <section class="features" id="features">
         <div class="container">
-          <div class="features-text">
-            <!-- <p>CORE FEATURES</p> -->
-             
-            <h6 class="features-main-icon"><i class="fa-solid fa-layer-group"></i></h6>
-            <div>
-            <h1> 從記下來，到真的做到。</h1>
+          <div class="section-heading">
+            <div class="section-title">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              <h1>記下來，到真的做到</h1>
+            </div>
             <p>六個核心功能，把任務、提醒與移動接在一起。</p>
-          </div>
           </div>
 
           <div class="features-panel">
@@ -540,9 +577,11 @@
       <!-- 工具 -->
       <section class="tool" id="tool">
         <div class="container">
-          <div class="tool-text">
-            <!-- <p>REDUCE APP SWITCHING</p> -->
-            <h1>一個任務，不必在不同工具之間來回切換。</h1>
+          <div class="section-heading">
+            <div class="section-title">
+              <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+              <h1>一個任務，不必在不同工具之間來回切換</h1>
+            </div>
             <p>重點不是取代每一個工具，而是把原本分散的任務執行流程接起來。</p>
           </div>
 
@@ -613,7 +652,7 @@
         <div class="footer-content">
           <div class="footer-brand">
             <p>Daymate</p>
-            <p>讓任務從記下來，到真正完成。</p>
+            <p>讓任務從記下來，到真正完成</p>
           </div>
 
           <nav class="footer-nav">

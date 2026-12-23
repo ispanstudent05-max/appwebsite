@@ -15,13 +15,19 @@ h1 {
 }
 
 html {
+  --header-height: calc(70px + env(safe-area-inset-top, 0px));
   scroll-behavior: smooth;
+  background-color: #2D4C47;
+}
+
+body {
+  background-color: white;
 }
 
 .story,
 .features,
 .tool {
-  scroll-margin-top: 140px;
+  scroll-margin-top: calc(var(--header-height) + 70px);
 }
 
 .container {
@@ -31,17 +37,14 @@ html {
 }
 
 
-
 /* header */
 .header {
-  height: 70px;
-  background-color: #2D4C47;
-
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+  inset: 0 0 auto;
   z-index: 1000;
+  height: var(--header-height);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+  background-color: #2D4C47;
 }
 
 .header .container {
@@ -52,18 +55,111 @@ html {
 }
 
 
-.logo a{
+.logo a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: white;
   text-decoration: none;
 }
 
-.menu-icon {
+.logo img {
   display: block;
+}
+
+.menu-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
   color: white;
+  cursor: pointer;
+}
+
+.menu-icon span,
+.menu-icon span::before,
+.menu-icon span::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.menu-icon span {
+  position: relative;
+}
+
+.menu-icon span::before,
+.menu-icon span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateY(-7px);
+}
+
+.menu-icon span::after {
+  transform: translateY(7px);
+}
+
+.menu-icon[aria-expanded="true"] span {
+  background: transparent;
+}
+
+.menu-icon[aria-expanded="true"] span::before {
+  transform: rotate(45deg);
+}
+
+.menu-icon[aria-expanded="true"] span::after {
+  transform: rotate(-45deg);
 }
 
 .main-nav {
   display: none;
+}
+
+.menu-icon[aria-expanded="true"] + .main-nav {
+  display: block;
+  position: absolute;
+  inset: 100% 0 auto;
+  background: #2D4C47;
+  box-shadow: 0 8px 16px #0002;
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
+}
+
+@media screen and (max-width: 1199.98px) {
+  .main-nav .primary-nav {
+    flex-direction: column;
+    gap: 0;
+    padding: 0 20px 12px;
+  }
+
+  .primary-nav li {
+    border-top: 1px solid #ffffff30;
+  }
+
+  .primary-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+  }
+
+  .primary-nav a i {
+    width: 24px;
+    text-align: center;
+  }
+
+  .primary-nav a::after {
+    display: none;
+  }
+
+  .primary-nav a:is(:hover, :focus-visible) {
+    color: #FFE699;
+  }
 }
 
 .primary-nav {
@@ -97,15 +193,13 @@ html {
 }
 
 
-
-
 /* .primary-nav a:hover {
   border-bottom: 2px solid white;
 } */
 
 /* 第一區塊 */
 .hero {
-  padding: 140px 0 40px;
+  padding: calc(var(--header-height) + 70px) 0 40px;
   /* background-color: #FFFAEB; */
 }
 
@@ -120,6 +214,35 @@ html {
   aign-items: center;
 } */
 
+@media screen and (max-width: 767.98px) {
+  .hero-text h1,
+  .section-title h1 {
+    line-height: 1.4;
+  }
+
+  .section-title {
+    --title-size: 2rem;
+  }
+
+  .section-title h1 {
+    font-size: var(--title-size);
+  }
+
+  .section-title > i {
+    align-self: flex-start;
+    display: grid;
+    place-items: center;
+    height: calc(var(--title-size) * 1.4);
+  }
+
+  .hero-text,
+  .section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
 .hero-text {
   max-width: 500px;
   /* width: 70%; */
@@ -127,12 +250,12 @@ html {
 }
 
 
-
 .hero-content-right {
   /* background-color: white; */
   /* 防止圖片超出 */
   display: flex;
   gap: 16px;
+  justify-content: center;
   align-items: flex-start;
 }
 
@@ -151,17 +274,35 @@ html {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   padding-top: 20px;
   
+}
+
+/* 共用按鈕尺寸，以「下一步」為基準 */
+.hero-btn a,
+.story-btn label,
+.end-action p {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 120px;
+  min-height: 46px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: normal;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 .hero-btn a {
   color: white;
   text-decoration: none;
   background-color: #2D4C47;
-  padding: 20px 30px;
-  border-radius: 8px;
 }
 
 .hero-btn a.btns {
@@ -177,7 +318,6 @@ html {
 }
 
 
-
 /* .hero-btn button {
   padding: 12px 20px;
 } */
@@ -188,13 +328,22 @@ html {
   padding: 0 0 40px;
   /* background-color: #FFF0C2; */
 }
-.story-text {
+.section-heading {
   margin-bottom: 40px;
+  text-align: center;
+}
+
+.section-title {
   display: flex;
-  align-items: flex-start;
+  justify-content: center;
+  align-items: center;
   gap: 16px;
 }
 
+.section-title > i {
+  color: #2D4C47;
+  font-size: 30px;
+}
 
 
 /* 圖片 */
@@ -218,7 +367,6 @@ html {
 .pic {
   width:25%
 }
-
 
 
 /* 圖片框 */
@@ -319,13 +467,13 @@ html {
 }
 
 
-
 /* 負責文字內容*/
 .story-content {
   display: flex;
   flex-direction: column;
   gap: 16px;
   min-height: 220px;
+  text-align: center;
   align-items: center;
 }
 
@@ -334,12 +482,6 @@ html {
   font-weight: bold;
 }
 
-.story-content p {
-  /* display: flex;
-  justify-content: center;
-  align-items: center; */
-  text-align: center;
-}
 
 .smallfont {
   font-size: 12px;
@@ -349,22 +491,16 @@ html {
 
 /* 負責按鈕 */
 .story-btn {
+  flex-wrap: wrap;
   margin-top: auto;
   display: flex;
   gap: 12px;
-  justify-content: flex-start;
-  
+  justify-content: center;
 }
 
 .story-btn label {
-  display: inline-block;
-  padding: 12px 20px;
-  border: 1px solid #2D4C47;
-  border-radius: 8px;
-  cursor: pointer;
+  border-color: #2D4C47;
   color: #2D4C47;
-  /* background-color: white; */
-  
 }
 
 .story-btn label:hover {
@@ -378,39 +514,18 @@ label.stbtn:hover {
   transition: 0.3s;
 }
 
-label.stbtn {
-  display: inline-block;
-  padding: 12px 20px;
+label.stbtn,
+label.stbtn2 {
   background-color: #2D4C47;
   color: white;
-  border:none;
-  border-radius: 8px;
-  cursor: pointer;
+  border-color: transparent;
 }
 
 label.stbtn2 {
-  display: inline-block;
-  padding: 12px 20px;
   background-color: #e25c5c;
-  color: white;
-  border:none;
-  border-radius: 8px;
-  cursor: pointer;
 }
-
-.story-icon {
-  display: flex;
-  color: #2D4C47;
-  font-size: 30px;
-  margin-top: 18px;
-}
-
-
 
 /* 核心功能 */
-
-
-
 
 
 .features {
@@ -418,19 +533,6 @@ label.stbtn2 {
   /* background-color: #FFFAEB; */
 }
 
-.features-text {
-  margin-bottom: 40px;
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.features-main-icon {
-  display: flex;
-  color: #2D4C47;
-  font-size: 30px;
-  margin-top: 18px;
-}
 
 .features-icon {
   display: flex;
@@ -591,7 +693,6 @@ label.stbtn2 {
 }
 
 
-
 /* 內容展開 */
 /* 主管換了，不繼續用 */
 /* .features-item input[type="radio"]:checked ~ .features-detail {
@@ -677,16 +778,12 @@ label.stbtn2 {
 }
 
 
-
 /* 工具 */
 .tool {
   padding: 40px 0 80px;
   background-color: white;
 }
 
-.tool-text {
-  margin-bottom: 40px;
-}
 
 .tool-list {
   width: 100%;
@@ -759,20 +856,14 @@ label.stbtn2 {
 }
 
 .end-action p {
-  display: inline-block;
-  padding: 15px 20px;
   background-color: #2D4C47;
   color: white;
-  border:none;
-  border-radius: 8px;
-  cursor: pointer;
 }
 
 .end-action p:hover {
   background-color: #64A69A;
   transition: 0.3s;
 }
-
 
 
 /* footer */
@@ -840,8 +931,23 @@ label.stbtn2 {
 } */
 
 
+/* 平板以上 */
+@media screen and (min-width: 768px) {
+  .container {
+    padding: 0 6vw;
+  }
 
+  .hero-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: min(4vw, 60px);
+    align-items: center;
+  }
 
+  .story-mockup .mockup {
+    max-height: 500px;
+  }
+}
 
 /* 電腦版 */
 @media screen and (min-width: 1200px) {
@@ -856,19 +962,6 @@ p {
   padding: 0 96px;
 }
 
-  .hero-content {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.hero-btn {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: start;
-  
-}
 
 .menu-icon {
   display: none;
@@ -880,29 +973,35 @@ p {
 
 /* 電腦版情境式區 */
 .story-content {
-  width: 40%;
-  margin: 50px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-height: 220px;
-  align-items: start;
-
-  /* display: flex;
-  flex-direction: column;
-  gap:16px */
+  flex: 0 0 560px;
+  display: grid;
+  grid-template-rows: 144px 40px 28px 24px 16px 46px;
+  row-gap: 12px;
+  justify-items: start;
+  align-items: center;
+  text-align: left;
+  white-space: nowrap;
 }
 
-/* 不用設定 */
-/* .story-card {
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-} */
+.story-content .pic {
+  width: 144px;
+  height: 144px;
+  object-fit: contain;
+}
+
+.story-content .smallfont {
+  line-height: 16px;
+}
+
+.story-btn {
+  grid-row: 6;
+  margin-top: 0;
+}
 
 .story-mockup {
-  width: 55%;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
   height: 500px;
   display: flex;
   justify-content: center;
@@ -915,20 +1014,12 @@ p {
 }
 
 .story-page {
-  /* width: 100%; */
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 96px;
   align-items: center;
 }
 
-
-
-.story-content p {
-  /* display: flex;
-  justify-content: center;
-  align-items: center; */
-  text-align: start;
-}
 
 /* .story-pagination {
   display:none;
@@ -938,12 +1029,13 @@ p {
 /* 電腦版核心功能區 */
 .features-panel {
   display: flex;
-  gap: 8%;
+  justify-content: center;
+  gap: 120px;
   align-items: flex-start;
 }
 
 .features-preview {
-  width: 42%;
+  width: 254px;
   height: 520px;
 
   display: flex;
@@ -960,7 +1052,7 @@ p {
 }
 
 .features-list {
-  width: 42%;
+  width: 500px;
   min-height: 520px;
   height: auto;
 }
@@ -1003,7 +1095,7 @@ p {
 .footer-content {
   flex-direction: row;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
 }
 .footer-nav {
   flex-direction: row;
